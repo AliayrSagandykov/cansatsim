@@ -30,7 +30,7 @@ export class Engine {
   // ---------------------------------------------------------------- state
   init(saved, params) {
     const def = { lang: CONFIG.defaultLang, level: 'medium', levelChosen: false, board: 'bh1750',
-      settings: { sound: true, volume: 0.7, music: true, musicVolume: 0.35, reduced: false, allOpen: false },
+      settings: { sound: true, volume: 0.7, music: true, musicVolume: 0.35, reduced: false, allOpen: false, theme: 'light' },
       mission: { beat: null, maxCh: 0, done: {}, recheck: [], started: false, faults: {} }, builder: { slot: 0, slots: Array(CONFIG.builder.slots).fill(null), intro: false }, heard: {} };
     const s = Object.assign({}, def, saved || {});
     s.settings = Object.assign({}, def.settings, s.settings || {}); s.mission = Object.assign({}, def.mission, s.mission || {}); s.builder = Object.assign({}, def.builder, s.builder || {});
@@ -43,6 +43,7 @@ export class Engine {
     this.state = s;
     setLang(s.lang); setLevel(s.level); this.level = s.level;
     this.reduced = !!s.settings.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches; document.body.classList.toggle('reduced', this.reduced);
+    this.applyTheme();
     this.audio.setEnabled(s.settings.sound); this.audio.setVolume(s.settings.volume); this.audio.setMusic(s.settings.music); this.audio.setMusicVolume(s.settings.musicVolume);
     this.setBoard(s.board, true);
     this.rebuildBeats();
@@ -50,9 +51,14 @@ export class Engine {
     this.bindWorld();
   }
   save() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.state)); } catch (e) { /* no storage */ } }
+  applyTheme() {
+    const d = this.state.settings.theme === 'dark'; document.body.dataset.theme = d ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', d ? '#0B1220' : '#0067DD');
+  }
   setSetting(k, v) {
     this.state.settings[k] = v; const A = this.audio;
     if (k === 'sound') A.setEnabled(v); if (k === 'volume') A.setVolume(v); if (k === 'music') A.setMusic(v); if (k === 'musicVolume') A.setMusicVolume(v);
+    if (k === 'theme') this.applyTheme();
     if (k === 'reduced') { this.reduced = v || matchMedia('(prefers-reduced-motion: reduce)').matches; document.body.classList.toggle('reduced', this.reduced); }
     this.save(); this.ui?.applyLang();
   }
@@ -332,9 +338,13 @@ export class Engine {
   }
   menuCamera(obs, opts) {
     const W = innerWidth, H = innerHeight; const m = $('#menu .m-in'); const mr = m ? m.getBoundingClientRect() : null;
-    const r = mr && W > H ? { x: mr.right + 30, y: 70, w: W - mr.right - 60, h: H - 110 } : { x: 20, y: 60, w: W - 40, h: H * 0.42 };
+    const side = mr && W > H; const top = $('#topbar').offsetHeight;
+    // the tilt in CSS makes the board wider and a little taller, so it gets less room than the flat one
+    const r = side ? { x: mr.right + 20, y: top + (H < 520 ? 14 : 44), w: W - mr.right - 40, h: H - top - (H < 520 ? 28 : 88) } : { x: 20, y: top + 14, w: W - 40, h: Math.max(120, (mr ? mr.top : H * 0.5) - top - 26) };
     this.world.classList.remove('faded');
-    this.cam.focus([-2, -2, this.model.w + 2, this.model.h + 2], r, { instant: true, pad: 0.03 }); this.setSpot(null);
+    this.cam.focus([0, 0, this.model.w, this.model.h], r, { instant: true, pad: 0.02 }); this.setSpot(null);
+    this.world.style.transformOrigin = `${(r.x + r.w / 2).toFixed(0)}px ${(r.y + r.h / 2).toFixed(0)}px`;
+    this.ui?.menuTags?.(r);
   }
   setSpot(r) {
     const p = $('#spot path'); if (!p) return;

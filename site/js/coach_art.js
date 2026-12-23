@@ -1,4 +1,5 @@
 // v5 coach artwork — one original character drawn on a fixed grid (viewBox 0 0 260 300), flat WSO style.
+import { wsoIn } from './logo.js';
 // Face grid (head 82 wide, 96 tall): top of head y=64, chin y=160, eye line y=112 (= vertical middle of the face),
 // nose 118–132, mouth centre y=143 (lower third, 17 units above the chin), ears y=104–130, neck below the jaw.
 // Every state is a pre-drawn shape switched by attributes (display / d) inside the SVG's own coordinates:
@@ -7,8 +8,8 @@
 const SKIN = '#e9b68c',
   SKIN2 = '#d9a079',
   HAIR = '#2a1f1b',
-  NAVY = '#13257a',
-  NAVY2 = '#0c1a5c',
+  NAVY = '#0B49A6',
+  NAVY2 = '#073679',
   LINE = '#7a3b2e';
 
 // mouth shapes for each expression: closed / half / open
@@ -89,7 +90,7 @@ export function coachSVG(view = '0 0 260 300', cls = 'body') {
     <path class="neck" d="M108 138 h24 v58 a12 9 0 0 1 -24 0 z" fill="${SKIN2}"/>
     <path d="M100 194 L120 222 L140 194" fill="none" stroke="#FFD21A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M120 222 V312" stroke="${NAVY2}" stroke-width="2"/>
-    <rect x="140" y="232" width="26" height="10" rx="2.5" fill="#B9C6FF"/>
+    ${wsoIn(153, 238, 27)}
   </g>
   <g class="arms">${arms}</g>
   </g>

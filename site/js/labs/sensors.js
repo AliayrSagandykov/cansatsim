@@ -37,7 +37,7 @@ export function light(c) {
   b.innerHTML = `<svg class="ill" viewBox="0 0 360 120">
       <g class="src"><circle cx="40" cy="40" r="22" class="sun"/></g><g class="rays"></g>
       <rect x="120" y="66" width="46" height="30" rx="4" fill="#111" stroke="#fff"/><rect x="132" y="70" width="22" height="10" rx="2" class="pdiode"/><text x="143" y="112" text-anchor="middle" class="ill-s">${esc(t('lab.light.pd'))}</text>
-      <path d="M166 81 H196" stroke="#FFD21A" stroke-width="3" class="cur"/><polygon points="196,66 226,81 196,96" fill="#2450E8" stroke="#fff"/><text x="211" y="58" text-anchor="middle" class="ill-s">${esc(t('lab.light.amp'))}</text>
+      <path d="M166 81 H196" stroke="#FFD21A" stroke-width="3" class="cur"/><polygon points="196,66 226,81 196,96" fill="#0067DD" stroke="#fff"/><text x="211" y="58" text-anchor="middle" class="ill-s">${esc(t('lab.light.amp'))}</text>
       <path d="M226 81 H250" stroke="#FFD21A" stroke-width="3"/><rect x="250" y="64" width="44" height="34" rx="4" fill="#16307a" stroke="#fff"/><text x="272" y="85" text-anchor="middle" class="ill-w">ADC</text><text x="272" y="112" text-anchor="middle" class="ill-s">16 bit</text>
       <path d="M294 81 H316" stroke="#5BCBFF" stroke-width="3"/><text x="320" y="86" class="ill-a">I2C</text></svg>
     <div class="btnrow center scenes"></div>
