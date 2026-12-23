@@ -21,7 +21,9 @@
 | Модули конструктора и справочника | `site/js/data/catalog.js` |
 | Подсказки (куда показывает рука) | `site/js/hints.js` |
 | Опыты | `site/js/labs/` |
-| Внешний вид | `site/css/app.css` |
+| Внешний вид: цвета в начале файла, стиль USTEM в конце | `site/css/app.css` |
+| Логотип WSO | `site/js/logo.js` и `site/index.html` (экран загрузки, иконка вкладки) |
+| Шрифт Inter | `site/fonts/Inter.woff2` |
 
 После правок пересобрать один HTML-файл: `npm install`, потом `npm run build`.
 

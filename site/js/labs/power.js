@@ -13,7 +13,7 @@ export function water(c) {
     <g transform="translate(70 115)"><rect x="-44" y="-46" width="88" height="92" rx="10" fill="#16307a" stroke="#fff" stroke-width="2"/><text y="-12" text-anchor="middle" class="ill-w">${esc(t('lab.water.pump'))}</text><text y="10" text-anchor="middle" class="ill-a">${esc(t('lab.water.volt'))}</text><text y="30" text-anchor="middle" class="ill-s">${esc(t('lab.water.battery'))}</text></g>
     <g class="wheel" transform="translate(350 115)"><circle r="34" fill="#16307a" stroke="#fff" stroke-width="2"/><g class="spokes"><path d="M-26 0 H26 M0 -26 V26 M-18 -18 L18 18 M-18 18 L18 -18" stroke="#FFD21A" stroke-width="4"/></g><circle r="7" fill="#FFD21A"/></g>
     <text x="350" y="166" text-anchor="middle" class="ill-s" dy="40">${esc(t('lab.water.load'))}</text>
-    <g class="valve" transform="translate(210 60)" role="button"><circle r="36" fill="transparent" stroke="none"/><circle r="22" fill="#0A1245" stroke="#FFD21A" stroke-width="3"/><rect class="vgate" x="-4" y="-18" width="8" height="36" rx="3" fill="#FFD21A"/></g>
+    <g class="valve" transform="translate(210 60)" role="button"><circle r="36" fill="transparent" stroke="none"/><circle r="22" fill="#04225C" stroke="#FFD21A" stroke-width="3"/><rect class="vgate" x="-4" y="-18" width="8" height="36" rx="3" fill="#FFD21A"/></g>
     <text x="210" y="28" text-anchor="middle" class="ill-w vlabel"></text>
     <text x="210" y="200" text-anchor="middle" class="ill-s">${esc(t('lab.water.return'))}</text>
     <text x="210" y="102" text-anchor="middle" class="ill-a">${esc(t('lab.water.flow'))}</text>

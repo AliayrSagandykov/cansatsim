@@ -102,7 +102,7 @@ export const REFS = REF;
 export const recall = (e, id) => { const k = REF[id]; if (has(`q.${id}.hint`)) return t(`q.${id}.hint`); return k && has(e.boardKey(k)) ? t('quiz.recall') + ' ' + t(e.boardKey(k)) : t('quiz.tryAgain'); };
 
 // ------------------------------------------------------------------------------------------------ the pointer hand
-const HAND = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="h-ring" cx="20" cy="14" r="11"/><g class="h-hand"><path d="M20 14c0-3 5-3 5 0v17l3-1c1-2 5-2 6 1 2-2 5-1 6 1 2-1 5 0 5 3v9c0 8-4 13-12 13-6 0-9-2-12-7l-8-13c-2-3 2-6 5-3l2 3z" fill="#fff" stroke="#0A1245" stroke-width="2.6" stroke-linejoin="round"/></g></svg>';
+const HAND = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="h-ring" cx="20" cy="14" r="11"/><g class="h-hand"><path d="M20 14c0-3 5-3 5 0v17l3-1c1-2 5-2 6 1 2-2 5-1 6 1 2-1 5 0 5 3v9c0 8-4 13-12 13-6 0-9-2-12-7l-8-13c-2-3 2-6 5-3l2 3z" fill="#fff" stroke="#04225C" stroke-width="2.6" stroke-linejoin="round"/></g></svg>';
 export class Hints {
   constructor(e) { this.e = e; this.level = 0; this.sig = ''; this.cur = null; this.el = document.getElementById('hand'); this.el.innerHTML = HAND; this.btn = document.getElementById('btnHint'); }
   signature() { const e = this.e; if (e.mode !== 'mission' || !e.beat) return ''; const s = steps(e)[0]; const L = e.task?.left?.(); return e.beat.id + '|' + (s ? s.k + JSON.stringify(s.v || 0) + (s.pad || '') : '') + '|' + (Array.isArray(L) ? L.length : '') + '|' + e.cond.task; }

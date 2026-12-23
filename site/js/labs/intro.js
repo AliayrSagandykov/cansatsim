@@ -3,6 +3,7 @@
 import { CONFIG, netColor } from '../config.js';
 import { L, has } from '../i18n.js';
 import { t, esc, h, sv, frame, reach, btn } from './util.js';
+import { wsoIn, wsoLogo } from '../logo.js';
 import { partThumb } from '../partsart.js';
 import { BoardView } from '../board.js';
 import { CHAPTERS } from '../content/mission.js';
@@ -16,7 +17,7 @@ export function cansat(c) {
       <ellipse cx="50" cy="22" rx="50" ry="14" fill="#c9d4f5" stroke="#fff" stroke-width="2"/>
       <rect x="22" y="48" width="56" height="88" rx="4" fill="${CONFIG.pcbBy[c.board].copper}" stroke="#fff" stroke-width="1.5" opacity=".95"/>
       <rect x="34" y="58" width="32" height="22" rx="2" fill="#16181f"/><rect x="30" y="96" width="40" height="22" rx="2" fill="#1f47a8" stroke="#9fc0ff"/>
-      <rect x="28" y="140" width="44" height="24" rx="10" fill="#2a2f3c" stroke="#FF4B4B" stroke-width="1.5"/>
+      <rect x="28" y="140" width="44" height="24" rx="10" fill="#2a2f3c" stroke="#FF4B4B" stroke-width="1.5"/>${wsoIn(50, 23, 34, '#0067DD')}
       <path d="M-14 22 v150 M-20 22 h12 M-20 172 h12" stroke="#FFD21A" stroke-width="2"/>
       <path d="M0 200 h100 M0 194 v12 M100 194 v12" stroke="#FFD21A" stroke-width="2"/>
     </g>
@@ -136,7 +137,7 @@ export function tank(c) {
 export function summary(c) {
   const b = frame(c, 'lab.summary'); const e = c.e; const r = e.state.mission.recheck;
   const items = r.map((k) => `<li>${esc(t(k))}</li>`).join('');
-  b.innerHTML = r.length ? `<h3 class="sum-h re">${esc(t('sum.recheck', { n: r.length }))}</h3><ul class="sum-l">${items}</ul>` : `<h3 class="sum-h ok">${esc(t('sum.clean'))}</h3><p class="sum-p">${esc(t('sum.cleanP'))}</p>`;
+  b.innerHTML = wsoLogo() + (r.length ? `<h3 class="sum-h re">${esc(t('sum.recheck', { n: r.length }))}</h3><ul class="sum-l">${items}</ul>` : `<h3 class="sum-h ok">${esc(t('sum.clean'))}</h3><p class="sum-p">${esc(t('sum.cleanP'))}</p>`);
   const row = h('div', 'btnrow'); row.appendChild(btn(t('menu.builder'), 'btn primary', () => e.ui?.openBuilder())); b.appendChild(row);
   b.appendChild(h('p', 'sum-p', esc(t('sum.chapters', { n: CHAPTERS.length }))));
   return { full: true };

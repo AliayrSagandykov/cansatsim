@@ -113,7 +113,7 @@ export function flightModel() {
 export function flight(c) {
   const b = frame(c, 'lab.flight', true); const M = flightModel(); const light = c.board === 'bh1750'; const replay = !!c.params.replay;
   let time = -1, running = false, speed = 2, landed = false; const hist = []; const rows = [light ? 'time_s,pressure_hPa,temp_C,lux' : 'time_s,pressure_hPa,temp_C,a_g']; let nextRow = 0;
-  b.innerHTML = `<div class="flt"><svg class="ill fscene" viewBox="0 0 160 240"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1245"/><stop offset="1" stop-color="#2450E8"/></linearGradient></defs>
+  b.innerHTML = `<div class="flt"><svg class="ill fscene" viewBox="0 0 160 240"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04265C"/><stop offset="1" stop-color="#2A8FE4"/></linearGradient></defs>
       <rect width="160" height="240" fill="url(#sky)"/><rect y="226" width="160" height="14" fill="#1d3a2a"/>
       ${[0, 100, 200, 300].map((a) => `<g><path d="M0 ${Y(a)} H8" stroke="#9FB0D8"/><text x="10" y="${Y(a) + 3}" class="ill-s">${a}</text></g>`).join('')}
       <g class="rocket"><path d="M-5 10 V-12 L0 -20 L5 -12 V10 Z" fill="#e8eeff"/><path d="M-5 10 L-9 16 V8 Z M5 10 L9 16 V8 Z" fill="#FF4B4B"/><path class="flame" d="M-3 11 L0 22 L3 11 Z" fill="#FFD21A"/></g>

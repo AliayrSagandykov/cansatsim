@@ -152,7 +152,7 @@ export class BoardView {
       const g = S('g', { 'data-silk': p.ref }, sl);
       for (const s of p.silk) silkPrim(s, g);
     }
-    for (const tx of model.raw.texts || []) S('text', { x: tx.x, y: tx.y, class: 'silktxt', 'font-size': 1.1, 'text-anchor': 'middle' }, sl, tx.t);
+    for (const tx of model.raw.texts || []) S('text', { x: tx.t === 'VCC' ? tx.x - 2 : tx.x, /* whole word under the module, no «CC» tail */ y: tx.y, class: 'silktxt', 'font-size': 1.1, 'text-anchor': 'middle' }, sl, tx.t);
     S('path', { d: model.raw.logo.d, class: 'silklogo', 'fill-rule': 'evenodd' }, sl); // Rocket Rise Engineering logo from the KiCad file
     for (const p of model.parts.values()) {
       const rr = model.raw.refs?.[p.ref]; // printed position; the modules' own labels would be hidden under the parts

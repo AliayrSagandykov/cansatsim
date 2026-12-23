@@ -8,7 +8,7 @@ export function gpio(c) {
   const active = c.level !== 'easy';
   b.innerHTML = `<svg class="ill" viewBox="0 0 360 170">
     <rect x="10" y="40" width="96" height="90" rx="8" fill="#16181f" stroke="#fff"/><text x="58" y="66" text-anchor="middle" class="ill-w">ESP32-C3</text><text x="58" y="112" text-anchor="middle" class="ill-a gpv"></text>
-    <circle cx="106" cy="86" r="6" fill="#e7c25a"/><text x="114" y="78" class="ill-s">GPIO8</text>
+    <circle cx="106" cy="86" r="6" fill="#e7c25a"/><text x="113" y="104" class="ill-s">GPIO8</text>
     <path d="M112 86 H170" class="gw" stroke-width="4"/><rect x="170" y="78" width="40" height="16" rx="3" fill="#c9a06a"/><text x="190" y="72" text-anchor="middle" class="ill-s">220 Ω</text>
     <path d="M210 86 H240" class="gw" stroke-width="4"/><g class="ledA"><circle cx="256" cy="86" r="14" class="ledbulb"/></g><path d="M270 86 H300 V140" stroke="#9FB0D8" stroke-width="4"/><text x="300" y="158" text-anchor="middle" class="ill-s">GND</text>
     ${active ? `<g class="ledB"><circle cx="300" cy="34" r="10" class="ledbulb blue"/></g><text x="300" y="16" text-anchor="middle" class="ill-s">${esc(t('lab.gpio.onboard'))}</text><path d="M290 34 H140 V86" fill="none" stroke="#FF9A2E" stroke-width="2" stroke-dasharray="4 4"/><text x="150" y="54" class="ill-s">3V3 → LED → GPIO8</text>` : ''}

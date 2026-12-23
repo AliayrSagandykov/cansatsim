@@ -1,5 +1,17 @@
 // Strings of the shell added on 23 Dec 2026: three-level hints, skip, language row, keys. One table, [ru, kk, en].
 const S = {
+  'ui.theme': ['Тема', 'Тақырып', 'Theme'], 'theme.light': ['Светлая', 'Жарық', 'Light'], 'theme.dark': ['Тёмная', 'Қараңғы', 'Dark'],
+  'menu.start': ['Начать урок', 'Сабақты бастау', 'Start the lesson'],
+  'menu.s.builder': ['Собери свою плату', 'Өз платаңды құрастыр', 'Build your own board'],
+  'menu.s.inspect': ['Каждый пин и дорожка', 'Әр пин мен жолша', 'Every pin and trace'],
+  'menu.s.ency': ['Все модули и датчики', 'Барлық модуль мен датчик', 'All modules and sensors'],
+  'menu.s.settings': ['Уровень, тема, звук', 'Деңгей, тақырып, дыбыс', 'Level, theme, sound'],
+  'tag.power': ['Питание', 'Қорек', 'Power'], 'tag.power.s': ['аккумулятор 18650', '18650 аккумуляторы', '18650 battery'],
+  'tag.brain': ['Мозг', 'Ми', 'Brain'], 'tag.brain.s': ['ESP32-C3', 'ESP32-C3', 'ESP32-C3'],
+  'tag.memory': ['Чёрный ящик', 'Қара жәшік', 'Black box'], 'tag.memory.s': ['карта microSD', 'microSD картасы', 'microSD card'],
+  'tag.baro': ['Высота', 'Биіктік', 'Altitude'], 'tag.baro.s': ['барометр BMP280', 'BMP280 барометрі', 'BMP280 barometer'],
+  'tag.light': ['Свет', 'Жарық', 'Light'], 'tag.light.s': ['датчик BH1750', 'BH1750 датчигі', 'BH1750 sensor'],
+  'tag.move': ['Движение', 'Қозғалыс', 'Motion'], 'tag.move.s': ['датчик MPU-6050', 'MPU-6050 датчигі', 'MPU-6050 sensor'],
   'ui.hint': ['Подсказка', 'Кеңес', 'Hint'],
   'ui.skip': ['Пропустить', 'Өткізіп жіберу', 'Skip'],
   'ui.keys': ['Esc — пауза · Enter или пробел — дальше · H — подсказка · 1–4 — ответ', 'Esc — кідіріс · Enter немесе бос орын — әрі қарай · H — кеңес · 1–4 — жауап', 'Esc — pause · Enter or Space — next · H — hint · 1–4 — answer'],
